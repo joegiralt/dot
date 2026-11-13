@@ -257,8 +257,10 @@ namespace :popos do
     unless File.exist?(s76_dst) && File.read(s76_dst) == File.read(s76_src)
       sh("sudo install -D -m 0644 '#{s76_src}' '#{s76_dst}'")
       sh("sudo systemctl restart com.system76.Scheduler")
-      # PipeWire re-acquires RT on start; restart so it does so unhindered.
-      sh("systemctl --user restart pipewire pipewire-pulse wireplumber")
+      # Don't restart PipeWire mid-session: COSMIC's volume-key handler
+      # (cosmic-settings-daemon) loses its PulseAudio connection and never
+      # reconnects ("no active sink device"). PipeWire re-acquires RT at login.
+      puts("system76-scheduler config updated: log out and back in to apply")
     end
 
     # Feral GameMode: use `gamemoderun %command%` in Steam launch options.
