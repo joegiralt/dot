@@ -117,7 +117,15 @@
             colorMoved = default
         [safe]
         	directory = /etc/nixos
-        [includeIf "gitdir:~/dev/"]
+        # Work identity only for repos whose remote is TuneCore/Believe;
+        # personal repos under ~/dev keep the global identity.
+        [includeIf "hasconfig:remote.*.url:git@github.com:tunecore/**"]
+          path = ~/.gitconfig-tc
+        [includeIf "hasconfig:remote.*.url:https://github.com/tunecore/**"]
+          path = ~/.gitconfig-tc
+        [includeIf "hasconfig:remote.*.url:git@codefactory.believe.tech:*/**"]
+          path = ~/.gitconfig-tc
+        [includeIf "hasconfig:remote.*.url:https://codefactory.believe.tech/**"]
           path = ~/.gitconfig-tc
       '';
     };
