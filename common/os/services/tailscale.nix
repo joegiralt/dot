@@ -15,7 +15,7 @@
     openFirewall = true;
     authKeyFile = config.age.secrets.tailscale-auth-key.path;
     extraSetFlags = [
-      "--exit-node=es-bcn-wg-001.mullvad.ts.net."
+      "--exit-node=es-mad-wg-101.mullvad.ts.net." # boot default; tailscale-auto-health cycles off it if dead (es-bcn-wg-001 died 2026-11-28)
       "--exit-node-allow-lan-access"
     ];
   };
