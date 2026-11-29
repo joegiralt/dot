@@ -395,30 +395,30 @@ namespace :tailscale do
   EXIT_NODE_MAP = {
     # Iberia / nearby EU
     "bcn" => { host: "es-bcn-wg-001.mullvad.ts.net", match: "es-bcn-wg-001" },
-    "mad" => { host: "es-mad-wg-201.mullvad.ts.net", match: "es-mad-wg-201" },
+    "mad" => { host: "es-mad-wg-101.mullvad.ts.net", match: "es-mad-wg-101" },
     "lis" => { host: "pt-lis-wg-201.mullvad.ts.net", match: "pt-lis-wg-201" },
     
     # Core EU
-    "par" => { host: "fr-par-wg-001.mullvad.ts.net", match: "fr-par-wg-001" },
-    "fra" => { host: "de-fra-wg-001.mullvad.ts.net", match: "de-fra-wg-001" },
-    "ams" => { host: "nl-ams-wg-001.mullvad.ts.net", match: "nl-ams-wg-001" },
-    "ber" => { host: "de-ber-wg-001.mullvad.ts.net", match: "de-ber-wg-001" },
-    "zrh" => { host: "ch-zrh-wg-201.mullvad.ts.net", match: "ch-zrh-wg-201" },
+    "par" => { host: "fr-par-wg-003.mullvad.ts.net", match: "fr-par-wg-003" },
+    "fra" => { host: "de-fra-wg-101.mullvad.ts.net", match: "de-fra-wg-101" },
+    "ams" => { host: "nl-ams-wg-201.mullvad.ts.net", match: "nl-ams-wg-201" },
+    "ber" => { host: "de-ber-wg-101.mullvad.ts.net", match: "de-ber-wg-101" },
+    "zrh" => { host: "ch-zrh-wg-503.mullvad.ts.net", match: "ch-zrh-wg-503" },
 
     # UK
     "lon" => { host: "gb-lon-wg-001.mullvad.ts.net", match: "gb-lon-wg-001" },
-    "man" => { host: "gb-mnc-wg-201.mullvad.ts.net", match: "gb-mnc-wg-201" },
+    "man" => { host: "gb-mnc-wg-001.mullvad.ts.net", match: "gb-mnc-wg-001" },
 
     # US
-    "nyc" => { host: "us-nyc-wg-301.mullvad.ts.net", match: "us-nyc-wg-301" },
-    "lax" => { host: "us-lax-wg-101.mullvad.ts.net", match: "us-lax-wg-101" },
+    "nyc" => { host: "us-nyc-wg-001.mullvad.ts.net", match: "us-nyc-wg-001" },
+    "lax" => { host: "us-lax-wg-001.mullvad.ts.net", match: "us-lax-wg-001" },
     "chi" => { host: "us-chi-wg-301.mullvad.ts.net", match: "us-chi-wg-301" },
     "sea" => { host: "us-sea-wg-001.mullvad.ts.net", match: "us-sea-wg-001" },
     "mia" => { host: "us-mia-wg-002.mullvad.ts.net", match: "us-mia-wg-002" },
 
     # Far East / APAC
     "tyo" => { host: "jp-tyo-wg-001.mullvad.ts.net", match: "jp-tyo-wg-001" },
-    "osa" => { host: "jp-osa-wg-001.mullvad.ts.net", match: "jp-osa-wg-001" },
+    "osa" => { host: "jp-osa-wg-101.mullvad.ts.net", match: "jp-osa-wg-101" },
     "sin" => { host: "sg-sin-wg-001.mullvad.ts.net", match: "sg-sin-wg-001" },
     "hkg" => { host: "hk-hkg-wg-201.mullvad.ts.net", match: "hk-hkg-wg-201" },
     "kul" => { host: "my-kul-wg-001.mullvad.ts.net", match: "my-kul-wg-001" },
