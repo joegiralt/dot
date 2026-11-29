@@ -20,8 +20,9 @@
         User = "admin"; # TODO: generalize username
         WorkingDirectory = "/home/admin/.dot"; # TODO: generalize working dir
 
-        # Full PATH needed so rake, ruby, curl, ping all resolve
-        Environment = "PATH=/run/current-system/sw/bin:${pkgs.ruby}/bin";
+        # Full PATH needed so rake, ruby, curl, ping all resolve.
+        # /run/wrappers/bin first: that's the setuid sudo; sw/bin's sudo isn't setuid and fails
+        Environment = "PATH=/run/wrappers/bin:/run/current-system/sw/bin:${pkgs.ruby}/bin";
 
         ExecStart = "${pkgs.ruby}/bin/rake tailscale:auto_health";
       };
