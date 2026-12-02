@@ -250,6 +250,14 @@ namespace :popos do
       sh("sudo kernelstub -a preempt=full")
     end
 
+    # Radeon 890M (Strix Point) hangs: gfx ring fence timeout, then the SMU
+    # stops answering ("SMU: No response", "Failed to disable gfxoff!") and the
+    # machine hard-freezes. Let amdgpu reset the GPU instead of wedging the
+    # whole system. Needs a reboot. Real fix is likely newer BIOS/PMFW.
+    unless File.read("/etc/kernelstub/configuration").include?("amdgpu.gpu_recovery=1")
+      sh("sudo kernelstub -a amdgpu.gpu_recovery=1")
+    end
+
     # Keep System76 Scheduler from resetting the audio stack's SCHED_FIFO
     # threads to SCHED_OTHER. See the header of the .kdl for details.
     s76_src = File.expand_path("hosts/zephyrus/etc/system76-scheduler.kdl", __dir__)
