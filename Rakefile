@@ -258,6 +258,18 @@ namespace :popos do
       sh("sudo kernelstub -a amdgpu.gpu_recovery=1")
     end
 
+    # Still froze on BIOS 312 after ~a day idle (screen off, no suspend): the
+    # MT7925 WiFi and the amdgpu SMU stopped answering within the same 4s, i.e.
+    # a SoC-wide idle power-state hang. Remove the two usual idle triggers:
+    # - dcdebugmask=0x410 disables eDP PSR (0x10) and Panel Replay (0x400)
+    # - mt7925e.disable_aspm=1 keeps the WiFi card out of deep PCIe ASPM
+    # Costs a little idle battery. Needs a reboot.
+    %w[amdgpu.dcdebugmask=0x410 mt7925e.disable_aspm=1].each do |arg|
+      unless File.read("/etc/kernelstub/configuration").include?(arg)
+        sh("sudo kernelstub -a #{arg}")
+      end
+    end
+
     # Keep System76 Scheduler from resetting the audio stack's SCHED_FIFO
     # threads to SCHED_OTHER. See the header of the .kdl for details.
     s76_src = File.expand_path("hosts/zephyrus/etc/system76-scheduler.kdl", __dir__)
